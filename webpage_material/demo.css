@@ -1,0 +1,16 @@
+
+.demo-comparisons-band {
+  background: color-mix(in srgb, var(--accent) 7%, var(--page));
+}
+.demo-section { padding: 64px 24px 24px; scroll-margin-top: 60px; }
+.demo-player {
+  display: block; width: 100%; max-width: 960px; margin: 0 auto;
+  aspect-ratio: 16 / 9; object-fit: contain; background: #080b10;
+  border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 6px 24px #0000000d;
+}
+.demo-player:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 900px) {
+  .demo-section { padding: 44px 14px 16px; }
+  .demo-player { border-radius: 8px; }
+}

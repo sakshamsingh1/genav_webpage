@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation.">
+  <meta name="theme-color" content="#f9f9f7">
+  <title>GenAV-1.5M · Scaling In-the-Wild Audio-Visual Data for Generation</title>
+  <link rel="icon" href="webpage_material/assets/favicon.png" type="image/png">
+  <link rel="preload" as="image" href="webpage_material/assets/header-logo.gif">
+  <link rel="stylesheet" href="webpage_material/style.css">
+  <script defer src="webpage_material/content.js"></script>
+  <script defer src="webpage_material/app.js"></script>
+  <link rel="stylesheet" href="webpage_material/compare.css">
+  <script defer src="webpage_material/comparisons.js"></script>
+  <link rel="stylesheet" href="webpage_material/demo.css">
+  <script defer src="webpage_material/demo.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="GenAV-1.5M home"><img src="webpage_material/assets/header-logo.gif" alt="" width="32" height="32">GenAV-1.5M</a>
+  <nav aria-label="Preview controls"><button type="button" id="toggle-previews" aria-pressed="false">Pause videos</button></nav>
+</header>
+<main id="main">
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title"><span class="hero-logo" aria-hidden="true"><video class="hero-logo-video" src="webpage_material/assets/hero-logo.mp4" poster="webpage_material/assets/hero-poster.png" width="240" height="150" autoplay muted playsinline preload="auto" disablepictureinpicture></video></span>GenAV-1.5M</h1>
+    <p class="hero-subtitle">Scaling In-the-Wild Audio-Visual Data for Generation</p>
+  </section>
+
+  <section id="samples" class="teaser-section" aria-label="Audiovisual sample preview">
+    <div id="teaser-grid" class="teaser-grid"></div>
+  </section>
+
+  <div class="demo-comparisons-band">
+  <section id="demo" class="demo-section" aria-labelledby="demo-heading"><div class="comparison-inner"><div class="comparison-head"><h2 id="demo-heading">Demo Video</h2></div><video id="demo-video" class="demo-player" controls playsinline preload="none" poster="webpage_material/assets/demo-poster.jpg" src="demo.mp4" aria-label="GenAV-1.5M overview demo"><p>Your browser does not support embedded video. <a href="demo.mp4">Open the demo video</a>.</p></video></div></section>
+
+  <section id="comparisons" class="comparison-section" aria-labelledby="comparison-title">
+    <div class="comparison-inner">
+      <div class="comparison-head">
+        <h2 id="comparison-title">Task Wise Comparison</h2>
+      </div>
+      <div id="comparison-carousels" class="cmp-stack"></div>
+    </div>
+  </section>
+
+</div>
+</main>
+<p id="playback-status" class="sr-only" role="status" aria-live="polite"></p>
+<noscript><p class="noscript">Enable JavaScript to view the sample videos.</p></noscript>
+<script>
+/* Hero logo: one video = intro (0-3.4 s) + one wave cycle (3.4-8.4 s). Instead of looping to 0,
+   jump back to the wave cycle at 3.4 s (a keyframe whose frame matches the last one) just before the
+   end, so the intro plays once and the wave loops seamlessly. `ended` is only a fallback. */
+(() => {
+  const v = document.querySelector('.hero-logo-video');
+  if (!v) return;
+  const LOOP_START = 3.4;
+  const EARLY = 1 / 60; // jump one frame before the end so the last frame never stalls
+  v.muted = true;
+  const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
+  const wrap = t => {
+    if (v.duration && t >= v.duration - EARLY - 0.001) { v.currentTime = LOOP_START; play(); return true; }
+    return false;
+  };
+  if (v.requestVideoFrameCallback) {
+    const onFrame = (_, meta) => { wrap(meta.mediaTime); v.requestVideoFrameCallback(onFrame); };
+    v.requestVideoFrameCallback(onFrame);
+  }
+  v.addEventListener('timeupdate', () => wrap(v.currentTime));
+  v.addEventListener('ended', () => { v.currentTime = LOOP_START; play(); });
+  play();
+})();
+</script>
+</body>
+</html>
